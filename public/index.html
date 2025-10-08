@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram OAuth Redirect</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f9f9f9, #f1f1f1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 400px;
+      max-width: 90%;
+    }
+
+    h1 {
+      color: #262626;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    button {
+      background: #e1306c;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background: #c72a5f;
+      transform: scale(1.05);
+    }
+
+    h2 {
+      margin-top: 30px;
+      font-size: 18px;
+      color: #555;
+    }
+
+    pre {
+      background: #f7f7f7;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 14px;
+      color: #333;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Instagram Login</h1>
+    <button id="authBtn">Go to Instagram Auth</button>
+    <h2>Result:</h2>
+    <pre id="result">Waiting for login...</pre>
+  </div>
+
+  <script>
+    const btn = document.getElementById('authBtn');
+    const result = document.getElementById('result');
+
+    btn.addEventListener('click', () => {
+      window.location.href = '/auth/instagram';
+    });
+
+    // Extract token from URL query string
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("token");
+
+    if (token) {
+      result.textContent = `✅ Access Token: ${token}`;
+    }
+  </script>
+</body>
+
+</html>

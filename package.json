@@ -1,0 +1,29 @@
+{
+  "name": "social-auth-with-meta",
+  "version": "1.0.0",
+  "description": "Generate token and retreieve user information",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Deelaka Algawatta",
+  "license": "ISC",
+  "keywords": [
+    "nodejs",
+    "token",
+    "authentication",
+    "user-info",
+    "generate",
+    "cli",
+    "jwt",
+    "api",
+    "security",
+    "utility"
+  ],
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2"
+  }
+}
